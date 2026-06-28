@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anupam Health Care Services | Home Care</title>
+    <!-- प्रोफेशनल फॉन्ट जो बड़ी वेबसाइट्स इस्तेमाल करती हैं -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0056b3, #003366);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --success-color: #25d366;
+            --dark-blue: #0f2a4a;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* Top Header */
+        .top-bar {
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-address {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* Auto Moving Image Slider */
+        .slider-section {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 300px;
+            background: #000;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slideAnimation 12s infinite ease-in-out;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6; /* फोटो के ऊपर का टेक्स्ट साफ दिखने के लिए */
+        }
+
+        .slider-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .slider-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .slider-text p {
+            font-size: 1.1rem;
+        }
+
+        @keyframes slideAnimation {
+            0%, 28% { transform: translateX(0); }
+            33%, 61% { transform: translateX(-33.33%); }
+            66%, 95% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Main Content Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                margin: 20px auto;
+            }
+            .slider-section { height: 220px; }
+            .slider-text h1 { font-size: 1.6rem; }
+            .slider-text p { font-size: 0.9rem; }
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            margin-bottom: 25px;
+            border-left: 5px solid #0056b3;
+            padding-left: 12px;
+            font-weight: 700;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: #0056b3;
+        }
+
+        .service-card h3 {
+            color: #0f172a;
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .service-card .hi-title {
+            color: #64748b;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .book-btn {
+            background: linear-gradient(135deg, #0056b3, #004494);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .book-btn:hover {
+            background: #003366;
+        }
+
+        /* Booking Form Sidebar */
+        .sidebar-form {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #28a745;
+        }
+
+        .sidebar-form h3 {
+            color: var(--dark-blue);
+            margin-bottom: 4px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .sidebar-form .form-sub {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .form-group label span {
+            color: #64748b;
+            font-weight: normal;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #0056b3;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #25d366, #20ba5a);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            background: #1e9e4f;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            text-decoration: none;
+            font-size: 1.8rem;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header / मुख्य हेडर -->
+    <div class="top-bar">
+        ANUPAM HEALTH CARE SERVICES
+    </div>
+    <div class="header-address">
+        📍 GF-10, Ansal Satyam Building, RDC, Raj Nagar, Ghaziabad (UP) - 201002 | 📞 Call: 7011598306
+    </div>
+
+    <!-- Auto Moving Slider / खुद से चलने वाला इमेज स्लाइडर -->
+    <section class="slider-section">
+        <div class="slider-track">
+            <div class="slide-container">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Nursing Care">
+            </div>
+            <div class="slide-container">
+                <img src="https://images.unsplash.com/photo-1584634731359-5478788bc3e1?auto=format&fit=crop&w=800&q=80" alt="Blood Test">
+            </div>
+            <div class="slide-container">
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Physiotherapy">
+            </div>
+        </div>
+        
+        <div class="slider-text">
+            <h1>Home Health Care Services</h1>
+            <p>Get the best medical services at your doorstep.<br>घर पर पाएं बेहतरीन स्वास्थ्य सेवाएं।</p>
+        </div>
+    </section>
+
+    <!-- Main Content Grid / मुख्य कंटेनर -->
+    <div class="main-container">
+        
+        <!-- Left Side: Services List -->
+        <div>
+            <div class="section-title">Our Services / हमारी सेवाएं</div>
+            <div class="services-grid">
+                
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div>
+                        <h3>Physiotherapist</h3>
+                        <div class="hi-title">फिजियोथेरेपिस्ट सेवा</div>
+                        <p>Expert home visit for joints, muscles, and nerve pain relief.<br>जोड़ों और नसों के दर्द के लिए विशेषज्ञ फिजियोथेरेपिस्ट की होम विजिट सेवा।</p>
+                    </div>
+                    <button class="book-btn" onclick="selectService('Physiotherapist / फिजियोथेरेपिस्ट')">Book Now / अभी बुक करें</button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div>
+                        <h3>Blood Investigation</h3>
+                        <div class="hi-title">ब्लड टेस्ट (खून की जांच)</div>
+                        <p>Free home sample collection for all kinds of laboratory medical tests.<br>सभी प्रकार के लैब टेस्ट के लिए फ्री HOME ब्लड सैंपल कलेक्शन की सुविधा।</p>
+                    </div>
+                    <button class="book-btn" onclick="selectService('Blood Investigation / ब्लड टेस्ट')">Book Now / अभी बुक करें</button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div>
+                        <h3>Elder Care</h3>
+                        <div class="hi-title">बुजुर्गों की देखभाल</div>
+                        <p>Dedicated and compassionate care for elderly family members at home.<br>हमारे अनुभवी स्टाफ द्वारा घर के बुजुर्गों की संपूर्ण और संवेदनशील देखभाल।</p>
+                    </div>
+                    <button class="book-btn" onclick="selectService('Elder Care / बुजुर्गों की देखभाल')">Book Now / अभी बुक करें</button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div>
+                        <h3>Mother & Baby Care</h3>
+                        <div class="hi-title">माता और शिशु देखभाल</div>
+                        <p>Professional caretaker services for newborn babies and post-delivery mothers.<br>नवजात शिशु और नई माता के लिए डिलीवरी के बाद पेशेवर केयरटेकर सर्विस।</p>
+                    </div>
+                    <button class="book-btn" onclick="selectService('Mother & Baby Care / माता-शिशु देखभाल')">Book Now / अभी बुक करें</button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div>
+                        <h3>Medical Equipment</h3>
+                        <div class="hi-title">मेडिकल उपकरण किराए पर</div>
+                        <p>Oxygen concentrators, wheelchairs, and medical beds available on rent.<br>ऑक्सीजन कंसंट्रेटर, व्हीलचेयर, मेडिकल बेड आदि उचित किराए पर उपलब्ध।</p>
+                    </div>
+                    <button class="book-btn" onclick="selectService('Medical Equipment / मेडिकल उपकरण')">Book Now / अभी बुक करें</button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div>
+                        <h3>General Nursing Care</h3>
+                        <div class="hi-title">सामान्य नर्सिंग सेवा</div>
+                        <p>Trained nursing staff for injections, IV drips, dressing, and patient care.<br>इंजेक्शन, ड्रिप लगाने, ड्रेसिंग करने और मरीज की देखभाल के लिए नर्सिंग स्टाफ।</p>
+                    </div>
+                    <button class="book-btn" onclick="selectService('General Nursing Care / नर्सिंग सेवा')">Book Now / अभी बुक करें</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Side: Booking Form -->
+        <div>
+            <div class="sidebar-form">
+                <h3>Quick Booking Form</h3>
+                <span class="form-sub">तुरंत बुकिंग फॉर्म</span>
+                
+                <form onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <label>Your Name <span>/ आपका नाम</span></label>
+                        <input type="text" id="cust-name" placeholder="Enter full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mobile Number <span>/ मोबाइल नंबर</span></label>
+                        <input type="tel" id="cust-phone" placeholder="Enter mobile number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Select Service <span>/ सर्विस चुनें</span></label>
+                        <select id="cust-service" required>
+                            <option value="">-- Choose Service / चुनें --</option>
+                            <option value="Physiotherapist / फिजियोथेरेपिस्ट">Physiotherapist / फिजियोथेरेपिस्ट</option>
+                            <option value="Blood Investigation / ब्लड टेस्ट">Blood Investigation / ब्लड टेस्ट</option>
+                            <option value="Elder Care / बुजुर्गों की देखभाल">Elder Care / बुजुर्गों की देखभाल</option>
+                            <option value="Mother & Baby Care / माता-शिशु देखभाल">Mother & Baby Care / माता-शिशु देखभाल</option>
+                            <option value="Medical Equipment / मेडिकल उपकरण">Medical Equipment / मेडिकल उपकरण</option>
+                            <option value="General Nursing Care / नर्सिंग सेवा">General Nursing Care / नर्सिंग सेवा</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Home Address <span>/ घर का पता</span></label>
+                        <textarea id="cust-address" placeholder="Enter complete address where service is needed" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="whatsapp-btn">
+                        Send Order via WhatsApp / व्हाट्सएप पर भेजें
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Floating WhatsApp Icon / तैरता हुआ व्हाट्सएप आइकन -->
+    <a href="https://wa.me/917011598306" class="floating-wa" target="_blank" title="Chat with us">
+        <svg width="35" height="35" fill="currentColor" viewBox="0 0 16 16" style="margin-top:5px;">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.588-1.378-.654-.184-.066-.317-.099-.449.099-.132.199-.513.654-.629.789-.117.135-.232.15-.434.05-2.01-1.007-3.301-2.08-4.111-3.483-.212-.365.213-.339.61-.135.156.08.318.188.384.253.082.083.06.177-.031.355-.1-.2-.449-1.082-.613-1.482-.159-.38-.323-.328-.449-.335-.116-.006-.25-.006-.384-.006-.135 0-.354.05-.539.253-.186.203-.708.692-.708 1.688 0 .996.723 1.956.824 2.091.101.135 1.423 2.174 3.447 3.05.483.21 1.055.334 1.41.348.365.014.701-.135.965-.541.264-.406.264-.753.185-.824-.079-.071-.212-.116-.414-.218z"/>
+        </svg>
+    </a>
+
+    <footer>
+        &copy; 2026 Anupam Health Care Services. All Rights Reserved.
+    </footer>
+
+    <!-- Script Area -->
+    <script>
+        function selectService(serviceName) {
+            document.getElementById('cust-service').value = serviceName;
+            document.getElementById('cust-name').focus();
+            
+            window.scrollTo({
+                top: document.getElementById('cust-service').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            var name = document.getElementById('cust-name').value;
+            var phone = document.getElementById('cust-phone').value;
+            var service = document.getElementById('cust-service').value;
+            var address = document.getElementById('cust-address').value;
+
+            var myWhatsAppNumber = "917011598306"; 
+
+            var message = "Anupam Health Care - New Service Order\n" +
+                          "----------------------------------------\n" +
+                          "👤 Client Name / नाम: " + name + "\n" +
+                          "📞 Mobile No / नंबर: " + phone + "\n" +
+                          "💼 Service / सेवा: " + service + "\n" +
+                          "📍 Address / पता: " + address + "\n" +
+                          "----------------------------------------\n" +
+                          "Please confirm my booking as soon as possible.";
+
+            var whatsappURL = "https://api.whatsapp.com/send?phone=" + myWhatsAppNumber + "&text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>
